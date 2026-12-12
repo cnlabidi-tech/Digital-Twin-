@@ -62,10 +62,10 @@ changes the P1-P2 gradient differently from a leak in segment B.
 
 | Node | Signal | Sensor | Interface |
 |------|--------|--------|-----------|
-| #1 inlet | P1 | Transducer 0-10 bar, 1-5 V out | ADS1115 (I2C), via divider |
+| #1 inlet | P1 | Transducer 0-10 bar, 5 V supply, 0.5-4.5 V out | ADS1115 (I2C), via divider |
 | #1 inlet | F1 | YF-S201 hall-effect, pulses | GPIO interrupt counter, via divider |
 | #1 inlet | Pump | 12 V 60 W, 0.8 MPa, 5 L/min | D4184 MOSFET, GPIO (on/off or PWM) |
-| #2 downstream | P2, P3 | Transducer 0-10 bar, 1-5 V out | ADS1115 (I2C), via divider |
+| #2 downstream | P2, P3 | Transducer 0-10 bar, 5 V supply, 0.5-4.5 V out | ADS1115 (I2C), via divider |
 | #2 downstream | F2 | YF-S201 | GPIO interrupt counter, via divider |
 
 ### 2.2 Hardware notes (check before wiring)
@@ -75,7 +75,7 @@ These came up while designing the architecture; they affect wiring, not code:
 - **ADS1115 input range.** An ADS1115 input must never exceed its supply + 0.3 V.
   Powered from 3.3 V (required so its I2C lines are safe for the ESP32), a 5 V
   sensor output would damage it. Use a divider on each pressure signal, e.g.
-  10 kOhm / 20 kOhm (ratio 2/3): 1-5 V becomes 0.67-3.33 V, read with PGA
+  10 kOhm / 20 kOhm (ratio 2/3): 0.5-4.5 V becomes 0.33-3.0 V, read with PGA
   +/-4.096 V. The ratio becomes a calibration constant in firmware.
 - **One ADS1115 per board.** P1 is on board #1, P2 and P3 are on board #2, so
   at least **two** ADS1115 modules are needed.

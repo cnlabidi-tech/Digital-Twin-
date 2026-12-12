@@ -16,7 +16,8 @@
  */
 import { SENSORS, type SensorId, type Telemetry } from '@twin/contracts';
 
-const ELEC = { vMin: 1, vMax: 5, range: 10, divider: 2 / 3, fs: 4.096, counts: 32768 };
+// Same electrical chain as the firmware: 0.5-4.5 V transducer, 2/3 divider, ADS1115 +/-4.096 V.
+const ELEC = { vMin: 0.5, vMax: 4.5, range: 10, divider: 2 / 3, fs: 4.096, counts: 32768 };
 const FLOW_K = 7.5;
 
 export interface PlausibilityFinding {

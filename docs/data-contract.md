@@ -67,8 +67,8 @@ is needed, so C++ and TypeScript cannot disagree.
 
 - `bootId` changes at every reboot, `seq` restarts at 0: the platform can tell
   a reboot from lost or replayed messages.
-- `q` (quality): `ok`, `out_of_range` (transducer below 0.9 V or above 5.1 V:
-  broken wire / unpowered - the live-zero principle of 1-5 V sensors), `fault`.
+- `q` (quality): `ok`, `out_of_range` (transducer below 0.4 V or above 4.6 V:
+  broken wire / unpowered - the live-zero principle of 0.5-4.5 V sensors), `fault`.
   When `q` is not `ok`, `v` is `null`.
 - `node-inlet` also sends `"actuators": { "pump": { "on": true, "duty": 100 } }`.
 

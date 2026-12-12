@@ -49,11 +49,11 @@ IPAddress WiFiStub::localIP() { return IPAddress(); }
 void WiFiClientSecure::setCACert(const char*) {}
 bool TwoWire::begin(int, int) { return true; }
 
-// ADS1115: 4.10 bar on channel 0, 3.60 bar on channel 1, with +/-3 counts of noise
+// ADS1115 (0.5-4.5 V transducers, 2/3 divider): 4.10 bar on channel 0, 3.60 bar on channel 1, with +/-3 counts of noise
 bool Adafruit_ADS1115::begin(uint8_t, TwoWire*) { return true; }
 void Adafruit_ADS1115::setGain(adsGain_t) {}
 void Adafruit_ADS1115::setDataRate(uint16_t) {}
-int16_t Adafruit_ADS1115::readADC_SingleEnded(uint8_t ch) { return (ch == 0 ? 14071 : 13034) + (rand() % 7) - 3; }
+int16_t Adafruit_ADS1115::readADC_SingleEnded(uint8_t ch) { return (ch == 0 ? 11413 : 10347) + (rand() % 7) - 3; }
 
 bool Preferences::begin(const char*, bool) { return true; }
 void Preferences::end() {}

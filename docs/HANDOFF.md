@@ -31,7 +31,7 @@ Extra: docs/rig/index.html = interactive 3D model of the physical rig (U-shaped,
 **2026-11-24:** every part now has a verified buy link (Algerian shops MHTronic,
 Evolutronics, Atlas, Websoog, or AliExpress with the variant to pick) in the BOM of
 docs/rig/index.html, prices in DZD; total about 62 000 DA. Decisions taken:
-pressure sensor = XIDIBEI XDB401Pro "12V OUT 1-5V", 0-1 MPa (no firmware change);
+pressure sensor = XDB401-type, 0-1 MPa, G1/4. **2026-12-12: the seller confirmed the 5 V supply / 0.5-4.5 V output variant; all conversion constants were changed accordingly (firmware, emulator, plausibility, calibration tool); sensors are powered from the 5 V buck converter;**
 PSU = closed 12 V 10 A adapter (MHTronic); MOSFET = dual D4184 module 15 A
 (Evolutronics); hydraulics = one system of 1/2" BSP brass + 12 mm reinforced hose
 (no PPR, no elbows). The two ESP32-S3 boards are already owned. Hose, PTFE, bucket,

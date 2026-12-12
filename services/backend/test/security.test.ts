@@ -8,7 +8,7 @@ import { hashPassword, verifyPassword } from '../src/security/auth';
 const KEY = 'ab'.repeat(32);
 const tel = (seq: number, over: Partial<Telemetry> = {}): Telemetry => ({
   v: 1, deviceId: 'node-inlet', bootId: 'aaaaaaaa', seq, ts: Date.now(), nonce: newNonce(), intervalMs: 500,
-  sensors: { P1: { v: 4.1, raw: 14000, q: 'ok' }, F1: { v: 3.5, raw: 300 + seq * 13, q: 'ok' } },
+  sensors: { P1: { v: 4.1, raw: 11413, q: 'ok' }, F1: { v: 3.5, raw: 300 + seq * 13, q: 'ok' } },
   actuators: { pump: { on: true, duty: 100 } }, diag: { uptimeS: 1, rssi: -50, heapFree: 1, ntpSynced: true }, ...over,
 });
 
@@ -54,7 +54,7 @@ describe('plausibility checks', () => {
     }
     expect(found).toContain('frozen');
     const forged = tel(61, { ts: t0 + 61 * 500 });
-    forged.sensors.P1 = { v: 6.5, raw: 14000, q: 'ok' };
+    forged.sensors.P1 = { v: 6.5, raw: 11413, q: 'ok' };
     expect(c.check(forged).map((f) => f.check)).toContain('raw_mismatch');
   });
 });

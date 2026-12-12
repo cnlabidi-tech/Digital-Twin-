@@ -15,10 +15,10 @@ import { DEFAULT_TOPOLOGY, type SensorId } from '@twin/contracts';
 import { DEFAULT_HYDRAULICS, solve, type HydraulicParams, type Tap } from './hydraulics';
 
 // ------------------------------------------------------------ sensor physics
-/** Transducer: 0-10 bar -> 1-5 V, then a 2/3 divider, then ADS1115 at PGA +/-4.096 V. */
+/** Transducer: 0-10 bar -> 0.5-4.5 V (5 V supply), then a 2/3 divider, then ADS1115 at PGA +/-4.096 V. */
 export const PRESSURE_ELEC = {
-  vMin: 1,
-  vMax: 5,
+  vMin: 0.5,
+  vMax: 4.5,
   rangeBar: 10,
   divider: 2 / 3,
   adcFullScaleV: 4.096,

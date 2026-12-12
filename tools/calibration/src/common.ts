@@ -76,7 +76,7 @@ export async function login(username = process.env.TWIN_USER ?? 'admin', passwor
 /** ADS1115 counts -> bar for a given divider ratio (no calibration applied). */
 export function countsToBarRaw(counts: number, divider: number): number {
   const v = (counts * 4.096) / 32768 / divider;
-  return ((v - 1) / 4) * 10;
+  return ((v - 0.5) / 4) * 10; // 0.5-4.5 V transducer, 0-10 bar
 }
 
 export const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / Math.max(xs.length, 1);

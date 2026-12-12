@@ -4,13 +4,14 @@
 
 | From | To | Notes |
 |------|----|-------|
-| 12 V PSU + | pump + (through D4184 OUT+), transducer P1 supply | PSU >= 5 A |
+| 12 V PSU + | pump + (through D4184 OUT+) | PSU >= 5 A |
 | 12 V PSU - | D4184 OUT-/GND, transducer GND, **ESP32 GND** | common ground |
 | Pump | D4184 OUT+ / OUT- | add flyback diode (SS34 / 1N5822) across the pump, cathode to + |
 | ESP32 GPIO 6 | D4184 PWM/IN | 1 kHz PWM, 3.3 V logic |
 | ESP32 3V3 / GND | ADS1115 VDD / GND | ADS1115 at 3.3 V (its I2C is then safe for the ESP32) |
 | ESP32 GPIO 8 / 9 | ADS1115 SDA / SCL | ADDR to GND (0x48) |
-| P1 signal (1-5 V) | divider 10 kOhm (top) / 20 kOhm (bottom) -> ADS1115 A0 | 1-5 V -> 0.67-3.33 V |
+| P1 red / black | 5 V (LM2596 set to 5.0 V) / GND | XDB401 5 V variant; output is proportional to this 5 V |
+| P1 yellow signal (0.5-4.5 V) | divider 10 kOhm (top) / 20 kOhm (bottom) -> ADS1115 A0 | 0.5-4.5 V -> 0.33-3.0 V |
 | YF-S201 red / black | 5 V / GND | |
 | YF-S201 yellow | divider 10 kOhm / 20 kOhm -> GPIO 4 | 5 V pulses -> 3.3 V |
 
@@ -18,7 +19,7 @@
 
 | From | To | Notes |
 |------|----|-------|
-| 12 V PSU (shared or own) | P2, P3 transducer supply | common ground with ESP32 #2 |
+| 5 V (LM2596 of board #2) | P2, P3 transducer supply (red), GND (black) | common ground with ESP32 #2 |
 | ESP32 3V3 / GND / GPIO 8 / GPIO 9 | ADS1115 VDD / GND / SDA / SCL | |
 | P2 signal | divider -> ADS1115 A0 | mid-line |
 | P3 signal | divider -> ADS1115 A1 | outlet |

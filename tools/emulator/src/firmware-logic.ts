@@ -3,8 +3,8 @@
  * Kept separate so the C++ port can be checked line by line against it.
  *
  *  - Pressure: oversample the ADS1115 during the window, average the counts,
- *    convert counts -> volts -> bar. Below 0.9 V the 4-20/1-5 V loop is broken
- *    (live-zero principle) => quality "out_of_range", value null.
+ *    convert counts -> volts -> bar. Below 0.4 V the 0.5-4.5 V sensor is unpowered or
+ *    its wire is broken (live-zero principle) => quality "out_of_range", value null.
  *  - Flow: read the cumulative pulse counter; flow = delta pulses / window / K.
  */
 import type { SensorReading } from '@twin/contracts';

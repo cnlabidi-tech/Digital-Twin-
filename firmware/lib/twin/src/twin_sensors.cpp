@@ -19,7 +19,8 @@ PressureReading countsToPressure(float avgCounts, const PressureCal& cal, const 
     r.raw = (int32_t)lroundf(avgCounts);
     float vAdc = avgCounts * e.adcFullScaleV / e.adcCounts;
     float vSensor = vAdc / e.divider;
-    // Live zero: a 1-5 V transducer never outputs < 1 V when powered and wired.
+    // Live zero: a 0.5-4.5 V transducer never outputs < 0.5 V when powered and wired,
+    // so a reading near 0 V means a broken wire or an unpowered sensor.
     if (vSensor < e.vMin - 0.1f || vSensor > e.vMax + 0.1f) {
         r.bar = NAN;
         r.q = Quality::OutOfRange;

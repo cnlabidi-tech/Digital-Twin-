@@ -1,6 +1,7 @@
 // Sensor conversions (portable). Identical to tools/emulator/src/firmware-logic.ts.
 //
-// Pressure chain:  0-10 bar -> transducer 1-5 V -> divider (x 2/3) -> ADS1115 (PGA +/-4.096 V, 16 bit)
+// Pressure chain:  0-10 bar -> transducer 0.5-4.5 V (5 V supply, ratiometric) -> divider (x 2/3)
+//                  -> ADS1115 (PGA +/-4.096 V, 16 bit)
 // Flow:            YF-S201 hall sensor, f[Hz] = K x Q[L/min], K ~ 7.5 (calibrated per sensor)
 #pragma once
 #include <stdint.h>
@@ -16,8 +17,8 @@ struct PressureCal {
 };
 
 struct PressureElec {
-    float vMin = 1.0f;          // transducer output at 0 bar
-    float vMax = 5.0f;          // transducer output at full scale
+    float vMin = 0.5f;          // transducer output at 0 bar (XDB401 5 V variant)
+    float vMax = 4.5f;          // transducer output at full scale (10 bar)
     float rangeBar = 10.0f;     // full scale
     float divider = 2.0f / 3.0f;  // resistor divider ratio (measured in Phase 8)
     float adcFullScaleV = 4.096f;
