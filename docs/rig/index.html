@@ -148,7 +148,7 @@
     <div class="card">
       <h3>المقسّمات أولًا</h3>
       <ul>
-        <li>خرج حساس الضغط يصل إلى خمسة فولت، والمحوّل واللوحة يتحملان ثلاثة فاصلة ثلاثة فقط.</li>
+        <li>حساس الضغط يتغذى من خمسة فولت وخرجه يصل إلى أربعة فاصلة خمسة فولت، والمحوّل واللوحة يتحملان ثلاثة فاصلة ثلاثة فقط.</li>
         <li>ركّب المقاومتين لكل حساس، وقس الخرج قبل توصيله باللوحة: يجب أن يبقى تحت ثلاثة فاصلة أربعة فولت.</li>
         <li>نفس الشيء لإشارة حساسي التدفق.</li>
       </ul>
@@ -189,8 +189,8 @@ const PARTS = [
   { id: 'pump', name: 'Diaphragm pump 12 V 60 W', qty: 1, must: true, spec: '120 PSI (0.83 MPa), 5 L/min', pick: 'Voltage: 12V 60W', role: 'تدفع الماء في الحلقة، ويتحكم التوأم في تشغيلها وسرعتها. اسأل البائع عن نوع المنافذ قبل الشراء.', dzd: 4941, buy: [{ shop: 'AliExpress', url: AE + '1005006863920207.html' }] },
   { id: 'mos', name: 'Dual MOSFET module 15 A 400 W (D4184)', qty: 1, must: true, spec: 'PWM input 3.3–20 V, 15 A', role: 'المفتاح الإلكتروني بين اللوحة الأولى والمضخة. تأكد أن الرقاقتين مكتوب عليهما D4184.', dzd: 580, buy: [{ shop: 'Evolutronics', url: EVO + 'module-mosfet-pwm-15a-400w-' }] },
   { id: 'diode', name: 'Schottky diode 1N5822', qty: 2, must: true, spec: '3 A, 40 V, through-hole', role: 'يحمي المفتاح من الجهد العكسي للمحرك عند الإيقاف. يُركب على طرفي المضخة.', dzd: 40, buy: [{ shop: 'MHTronic', url: MHT + '1n5822-redresseur-schottky-diode-40v-3a/' }] },
-  { id: 'psu', name: 'Power adapter 12 V 10 A (closed)', qty: 1, must: true, spec: '100–240 V in, 12 V 10 A out', pick: 'Ampérage: 10A', role: 'تغذية المضخة وحساسات الضغط. المضخة وحدها تسحب خمسة أمبير. اقطع القابس ووصّل السلكين بلوحة توصيل عبر المصهر.', dzd: 2700, buy: [{ shop: 'MHTronic', url: MHT + 'chargeur-adaptateur-power-adapter-12v-1a/' }] },
-  { id: 'buck', name: 'Buck converter LM2596', qty: 2, must: false, spec: '4–35 V in, 1.25–30 V out, 3 A', role: 'تغذية اللوحتين وحساسي التدفق من مصدر واحد دون حاسوب. اضبطه على خمسة فولت قبل التوصيل.', dzd: 380, buy: [{ shop: 'Atlas', url: 'https://atlas-electronics-dz.com/produit/dk-mbc2596-01' }] },
+  { id: 'psu', name: 'Power adapter 12 V 10 A (closed)', qty: 1, must: true, spec: '100–240 V in, 12 V 10 A out', pick: 'Ampérage: 10A', role: 'تغذية المضخة، ومنه يأخذ المحوّل الخافض خمسة فولت للوحتين والحساسات. المضخة وحدها تسحب خمسة أمبير. اقطع القابس ووصّل السلكين بلوحة توصيل عبر المصهر.', dzd: 2700, buy: [{ shop: 'MHTronic', url: MHT + 'chargeur-adaptateur-power-adapter-12v-1a/' }] },
+  { id: 'buck', name: 'Buck converter LM2596', qty: 2, must: false, spec: '4–35 V in, 1.25–30 V out, 3 A', role: 'تغذية اللوحتين وحساسات الضغط والتدفق من مصدر واحد دون حاسوب. اضبطه على خمسة فولت قبل التوصيل.', dzd: 380, buy: [{ shop: 'Atlas', url: 'https://atlas-electronics-dz.com/produit/dk-mbc2596-01' }] },
   { id: 'res', name: 'Resistors 1 % 1/4 W: 10 kΩ × 5, 20 kΩ × 5', qty: 10, must: true, spec: 'metal film 1 %', role: 'خمسة مقسّمات جهد: ثلاثة للضغط واثنان للتدفق.', dzd: 10, buy: [{ shop: '10 kΩ', url: MHT + 'resistances-1-4w-1-10k-ohms/' }, { shop: '20 kΩ', url: MHT + 'resistances-1-4w-1-20k-ohms/' }] },
   { id: 'fuse', name: 'Fuse holder 5×20 mm + fast fuse 8 A', qty: 1, must: true, spec: 'inline, with wires', role: 'حماية من القصر على خط الاثني عشر فولت.', dzd: 270, buy: [{ shop: 'MHTronic', url: MHT + 'porte-fusible-en-verre-5x20mm-avec-cable/' }, { shop: 'fuse', url: MHT + 'fusibles-de-tube-en-verre-a-soufflage-rapide/' }] },
   { id: 'box1', name: 'Project box IP65', qty: 3, must: false, spec: '158 × 90 × 60 mm, ABS, gasket', pick: 'Color: 158x90x60', role: 'علبة لكل لوحة وعلبة للمصدر، لحمايتها من الماء.', dzd: 1220, buy: [{ shop: 'AliExpress', url: AE + '1005003212261438.html' }] },
